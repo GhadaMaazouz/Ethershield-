@@ -10,4 +10,4 @@ Analyse de vulnérabilités de smart contracts (versions vulnérables, attaques,
 - MadeSavage : Responsable audit et remédiation 
 
 ## Avertissement
-Toutes les expérimentations sont réalisées exclusivement sur Remix VM avec des comptes fictifs. Aucune clé privée réelle, aucun réseau public.
+Toutes les expérimentations sont réalisées exclusivement sur un réseau Ethereum local (Anvil) avec des comptes fictifs. Aucune clé privée réelle, aucun réseau public.
