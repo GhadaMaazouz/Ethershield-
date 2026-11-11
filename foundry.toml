@@ -1,0 +1,8 @@
+[profile.default]
+src = "contracts"
+test = "tests"
+script = "scripts"
+out = "out"
+libs = ["lib"]
+solc = "0.8.24"
+remappings = ["@openzeppelin/=lib/openzeppelin-contracts/", "forge-std/=lib/forge-std/src/"]
