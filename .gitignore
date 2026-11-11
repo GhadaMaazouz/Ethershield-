@@ -1,0 +1,6 @@
+.deps/
+artifacts/
+cache/
+out/
+broadcast/
+.env
