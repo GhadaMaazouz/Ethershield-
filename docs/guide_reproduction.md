@@ -3,8 +3,11 @@
 ## 1. Prerequis
 
 
-- Linux (Red Hat)
-- Git
+- Remix IDE
+- forge 
+-anvil
+slither 
+- Git Bash
 
 
 ## 2. Installer les outils 
@@ -16,12 +19,15 @@ sudo dnf install -y git curl gcc gcc-c++ make python3 python3-pip
 
 #foundry (forge,anvil,cast)
 curl -L https://foundry.paradigm.xyz | bash
+export PATH="$PATH:home/ghada/.foundry/bin"
 source ~/.bashrc
 foundryup
 
 
 #slither 
 pip3 install --user slither-analyzer solc-select
+solc-select install 0.8.24
+solc-selct use 0.8.24
 export PATH="home/ghada/.local/bin:$PATH"
 ```
 
