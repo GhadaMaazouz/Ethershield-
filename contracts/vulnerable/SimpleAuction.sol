@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.20;
+pragma solidity ^0.8.24;
 
 /// @title SimpleAuction - CONTRAT VOLONTAIREMENT VULNERABLE (labo uniquement)
 /// @notice Faille : Front-running / MEV (SWC-114, transaction-ordering dependence)
@@ -52,3 +52,4 @@ contract SimpleAuction {
         require(ok, "Envoi echoue");
     }
 }
+

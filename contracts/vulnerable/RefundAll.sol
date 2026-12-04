@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.20;
+pragma solidity ^0.8.24;
 
 /// @title RefundAll - CONTRAT VOLONTAIREMENT VULNERABLE (labo uniquement)
 /// @notice Faille : Denial of Service par echec d'appel externe (SWC-113)
@@ -39,3 +39,4 @@ contract RefundAll {
         return investors.length;
     }
 }
+
