@@ -1,17 +1,15 @@
-
-
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
 /// @title SecureAuction
 /// @notice Enchere securisee avec Commit-Reveal
 contract SecureAuction {
-    address public seller;
+    address public immutable seller;
     address public highestBidder;
 
     uint256 public highestBid;
-    uint256 public commitEnd;
-    uint256 public revealEnd;
+    uint256 public immutable commitEnd;
+    uint256 public immutable revealEnd;
 
     bool public ended;
 
@@ -22,7 +20,7 @@ contract SecureAuction {
 
     event BidCommitted(address indexed bidder);
     event BidRevealed(address indexed bidder, uint256 amount);
-    event AuctionEnded(address winner, uint256 amount);
+    event AuctionEnded(address indexed winner, uint256 amount);
     event RefundClaimed(address indexed user, uint256 amount);
 
     constructor(uint256 commitDuration, uint256 revealDuration) {
@@ -113,21 +111,18 @@ contract SecureAuction {
     function claimRefund() external {
         require(ended, "Enchere non terminee");
 
-        uint256 amount = credits[msg.sender];
-
-        // Les participants qui n'ont pas revele leur offre
-        // peuvent egalement recuperer leur depot.
-        amount += deposits[msg.sender];
+        uint256 amount = credits[msg.sender] + deposits[msg.sender];
 
         require(amount > 0, "Rien a retirer");
 
+        // Effects : mise a jour avant l'appel externe
         credits[msg.sender] = 0;
         deposits[msg.sender] = 0;
 
-       emit RefundClaimed(msg.sender, amount);
+        emit RefundClaimed(msg.sender, amount);
 
-(bool success, ) = payable(msg.sender).call{value: amount}("");
-require(success, "Remboursement echoue");
+        // Interaction : transfert des ETH
+        (bool success, ) = payable(msg.sender).call{value: amount}("");
+        require(success, "Remboursement echoue");
     }
 }
-
