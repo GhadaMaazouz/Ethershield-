@@ -1,8 +1,8 @@
-
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
 import "forge-std/Test.sol";
+import "@openzeppelin/contracts/access/IAccessControl.sol";
 import "../contracts/fixed/SecureAdminToken.sol";
 
 contract SecureAdminTokenTest is Test {
@@ -17,6 +17,11 @@ contract SecureAdminTokenTest is Test {
         token = new SecureAdminToken(1000);
     }
 
+    function testInitialRolesAssigned() public view {
+        assertTrue(token.hasRole(token.DEFAULT_ADMIN_ROLE(), owner));
+        assertTrue(token.hasRole(token.MINTER_ROLE(), owner));
+    }
+
     function testOwnerCanMint() public {
         vm.prank(owner);
         token.mint(alice, 500);
@@ -26,26 +31,82 @@ contract SecureAdminTokenTest is Test {
     }
 
     function testUnauthorizedMintBlocked() public {
+        bytes32 minterRole = token.MINTER_ROLE();
+
+        vm.expectRevert(
+            abi.encodeWithSelector(IAccessControl.AccessControlUnauthorizedAccount.selector, attacker, minterRole)
+        );
+
         vm.prank(attacker);
-        vm.expectRevert(bytes("Acces refuse"));
         token.mint(attacker, 500);
 
         assertEq(token.totalSupply(), 1000);
         assertEq(token.balanceOf(attacker), 0);
     }
 
-    function testUnauthorizedOwnerChangeBlocked() public {
-        vm.prank(attacker);
-        vm.expectRevert(bytes("Acces refuse"));
-        token.setOwner(attacker);
+    function testAdminCanGrantMinterRole() public {
+        bytes32 minterRole = token.MINTER_ROLE();
 
-        assertEq(token.owner(), owner);
+        vm.prank(owner);
+        token.grantRole(minterRole, alice);
+
+        assertTrue(token.hasRole(minterRole, alice));
+
+        vm.prank(alice);
+        token.mint(alice, 200);
+
+        assertEq(token.balanceOf(alice), 200);
     }
 
-    function testOwnerCanTransferOwnership() public {
-        vm.prank(owner);
-        token.setOwner(alice);
+    function testAdminCanRevokeMinterRole() public {
+        bytes32 minterRole = token.MINTER_ROLE();
 
-        assertEq(token.owner(), alice);
+        vm.prank(owner);
+        token.grantRole(minterRole, alice);
+
+        vm.prank(owner);
+        token.revokeRole(minterRole, alice);
+
+        assertFalse(token.hasRole(minterRole, alice));
+
+        vm.expectRevert(
+            abi.encodeWithSelector(IAccessControl.AccessControlUnauthorizedAccount.selector, alice, minterRole)
+        );
+
+        vm.prank(alice);
+        token.mint(alice, 100);
+    }
+
+    function testUnauthorizedCannotGrantRole() public {
+        bytes32 minterRole = token.MINTER_ROLE();
+        bytes32 adminRole = token.DEFAULT_ADMIN_ROLE();
+
+        vm.expectRevert(
+            abi.encodeWithSelector(IAccessControl.AccessControlUnauthorizedAccount.selector, attacker, adminRole)
+        );
+
+        vm.prank(attacker);
+        token.grantRole(minterRole, attacker);
+    }
+
+    function testUnauthorizedCannotRevokeRole() public {
+        bytes32 minterRole = token.MINTER_ROLE();
+        bytes32 adminRole = token.DEFAULT_ADMIN_ROLE();
+
+        vm.expectRevert(
+            abi.encodeWithSelector(IAccessControl.AccessControlUnauthorizedAccount.selector, attacker, adminRole)
+        );
+
+        vm.prank(attacker);
+        token.revokeRole(minterRole, owner);
+    }
+
+    function testTransferStillWorks() public {
+        vm.prank(owner);
+        bool success = token.transfer(alice, 200);
+
+        assertTrue(success);
+        assertEq(token.balanceOf(alice), 200);
+        assertEq(token.balanceOf(owner), 800);
     }
 }

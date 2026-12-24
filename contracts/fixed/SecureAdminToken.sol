@@ -1,38 +1,38 @@
-
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-contract SecureAdminToken {
+import "@openzeppelin/contracts/access/AccessControl.sol";
+
+/// @title SecureAdminToken
+/// @notice Token avec contrôle d'accès basé sur les rôles.
+contract SecureAdminToken is AccessControl {
     string public name = "SecureAdminToken";
     string public symbol = "SAT";
 
-    address public owner;
     uint256 public totalSupply;
+
+    bytes32 public constant MINTER_ROLE = keccak256("MINTER_ROLE");
 
     mapping(address => uint256) public balanceOf;
 
-    event OwnerChanged(address indexed oldOwner, address indexed newOwner);
     event Transfer(address indexed from, address indexed to, uint256 amount);
 
-    modifier onlyOwner() {
-        require(msg.sender == owner, "Acces refuse");
-        _;
-    }
-
     constructor(uint256 initialSupply) {
-        owner = msg.sender;
+        // L'administrateur initial est le déployeur.
+        _grantRole(DEFAULT_ADMIN_ROLE, msg.sender);
+
+        // Le déployeur peut également créer des tokens.
+        _grantRole(MINTER_ROLE, msg.sender);
+
         totalSupply = initialSupply;
         balanceOf[msg.sender] = initialSupply;
+
+        emit Transfer(address(0), msg.sender, initialSupply);
     }
 
-    function setOwner(address newOwner) external onlyOwner {
-        require(newOwner != address(0), "Adresse invalide");
-
-        emit OwnerChanged(owner, newOwner);
-        owner = newOwner;
-    }
-
-    function mint(address to, uint256 amount) external onlyOwner {
+    /// @notice Crée de nouveaux tokens.
+    /// @dev Réservé aux détenteurs de MINTER_ROLE.
+    function mint(address to, uint256 amount) external onlyRole(MINTER_ROLE) {
         require(to != address(0), "Adresse invalide");
 
         totalSupply += amount;
@@ -41,6 +41,7 @@ contract SecureAdminToken {
         emit Transfer(address(0), to, amount);
     }
 
+    /// @notice Transfère des tokens à une autre adresse.
     function transfer(address to, uint256 amount) external returns (bool) {
         require(to != address(0), "Adresse invalide");
         require(balanceOf[msg.sender] >= amount, "Solde insuffisant");
@@ -49,6 +50,7 @@ contract SecureAdminToken {
         balanceOf[to] += amount;
 
         emit Transfer(msg.sender, to, amount);
+
         return true;
     }
 }
