@@ -206,4 +206,23 @@ contract SecureReplayTokenTest is Test {
         // Le nonce n'est consommé qu'une fois
         assertEq(token.nonces(owner), 1);
     }
+
+    // Signature du contrat A refusee par le contrat B
+    function testOtherContractBlocked() public {
+        bytes memory signature = signWithdrawal(ownerPrivateKey, alice, 2 ether, 0, deadline);
+        vm.prank(owner);
+        SecureReplayToken other = new SecureReplayToken{value: 10 ether}();
+
+        vm.expectRevert(bytes("Signature invalide"));
+        other.withdrawWithSignature(alice, 2 ether, deadline, signature);
+    }
+
+    // Signature refusee sur une autre chaine
+    function testOtherChainBlocked() public {
+        bytes memory signature = signWithdrawal(ownerPrivateKey, alice, 2 ether, 0, deadline);
+        vm.chainId(999);
+
+        vm.expectRevert(bytes("Signature invalide"));
+        token.withdrawWithSignature(alice, 2 ether, deadline, signature);
+    }
 }

@@ -109,4 +109,16 @@ contract SecureAdminTokenTest is Test {
         assertEq(token.balanceOf(alice), 200);
         assertEq(token.balanceOf(owner), 800);
     }
+
+    // Fuzzing : aucune adresse sans MINTER_ROLE ne peut creer de tokens
+    function testFuzz_MintBlockedWithoutRole(address caller, uint256 amount) public {
+        vm.assume(caller != owner);
+        bytes32 minterRole = token.MINTER_ROLE();
+
+        vm.expectRevert(
+            abi.encodeWithSelector(IAccessControl.AccessControlUnauthorizedAccount.selector, caller, minterRole)
+        );
+        vm.prank(caller);
+        token.mint(caller, amount);
+    }
 }
