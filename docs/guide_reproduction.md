@@ -58,7 +58,7 @@ git pull origin integration
 ## 4. Installer les dépendances du projet
 
 ```bash
-git submodule update --init --recursive
+git submodule update --init --depth 1 --progress
 ```
 
 Vérifier les dépendances :
@@ -154,10 +154,10 @@ Anvil démarre une blockchain locale et affiche des comptes de test ainsi que le
 cast chain-id --rpc-url http://127.0.0.1:8545
 ```
 
-Vérifier les comptes disponibles :
+Déployer les six contrats vulnérables :
 
 ```bash
-cast account list
+forge script scripts/DeployVulnerable.s.sol --rpc-url http://127.0.0.1:8545 --private-key <cle_de_test_anvil> --broadcast
 ```
 
 Les comptes de test et leurs clés privées sont affichés directement dans le terminal où Anvil est démarré.
@@ -173,13 +173,14 @@ slither .
 Pour enregistrer le résultat :
 
 ```bash
-slither . > slither-report-final.txt 2>&1
+slither . --filter-paths "lib/|attackers/|contracts/fixed/" > audit/slither-vulnerable.txt 2>&1
+slither . --filter-paths "lib/|attackers/|contracts/vulnerable/" > audit/slither-fixed.txt 2>&1
 ```
 
 Consulter le rapport :
 
 ```bash
-cat slither-report-final.txt
+cat audit/slither-vulnerable.txt audit/slither-fixed.txt
 ```
 
 Les alertes doivent être analysées et classées selon leur gravité et leur pertinence. Les contrats vulnérables sont volontairement conservés pour les démonstrations.

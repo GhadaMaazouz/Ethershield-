@@ -2,7 +2,7 @@
 
 Ce document décrit les six contrats volontairement vulnérables du dossier `contracts/vulnerable/`. Pour chacun : la faille, sa cause, l'attaque possible, son impact et la correction prévue.
 
-Tous les contrats sont écrits en Solidity ^0.8.20 et ne doivent être déployés que sur un réseau local (Anvil ou Remix VM) avec des comptes et des fonds fictifs.
+Tous les contrats sont écrits en Solidity ^0.8.24 et ne doivent être déployés que sur un réseau local (Anvil) avec des comptes et des fonds fictifs.
 
 ## Sommaire
 
@@ -78,7 +78,7 @@ function mint(address to, uint256 amount) external {
 
 **Preuve attendue.** Depuis un compte non autorisé : `owner()` modifié, `totalSupply` et solde de l'attaquant en hausse.
 
-**Correction prévue.** `Ownable` pour le changement de propriétaire, `AccessControl` avec un rôle dédié pour `mint`.
+**Correction prévue.** `AccessControl` d'OpenZeppelin, avec `MINTER_ROLE` exigé pour `mint` (`SecureAdminToken`). Slither ne signale pas cette faille.
 
 ---
 
@@ -130,7 +130,7 @@ require(signer == owner, "Signature invalide");
 
 **Impact.** Une seule autorisation permet plusieurs retraits.
 
-**Preuve attendue.** Signer une fois avec ethers.js, soumettre la même signature plusieurs fois, comparer les soldes.
+**Preuve attendue.** Signer une fois avec `vm.sign` (Foundry), soumettre la même signature plusieurs fois, comparer les soldes.
 
 **Correction prévue.** Nonce par signataire, deadline, et passage à EIP-712 (`EIP712` et `ECDSA` d'OpenZeppelin).
 
@@ -153,11 +153,11 @@ require(msg.value > highestBid, "Offre trop basse");
 
 **Cause.** Les transactions en attente sont visibles dans le mempool, et leur ordre dépend du prix du gas ou du validateur.
 
-**Attaque.** L'attaquant repère l'offre d'un utilisateur et envoie une offre légèrement plus haute avec un gas plus élevé, pour passer avant. Variante : enchérir à la toute dernière seconde.
+**Attaque.** L'attaquant repère l'offre d'un utilisateur et la copie avec le même montant et un gas plus élevé, pour passer avant. Variante : enchérir à la toute dernière seconde.
 
 **Impact.** Le gagnant n'est pas celui qui a enchéri le premier ni de bonne foi. Les autres participants perdent en équité.
 
-**Preuve attendue.** Simuler deux transactions dans deux ordres différents (A puis B, B puis A) et comparer `highestBidder`.
+**Preuve attendue.** Simuler deux offres de même montant dans deux ordres différents (A puis B, B puis A) et comparer `highestBidder`.
 
 **Correction prévue.** Commit-reveal (envoi d'un hash de l'offre, puis révélation), ou prolongation de l'enchère quand une offre arrive juste avant la fin.
 
@@ -189,7 +189,7 @@ for (uint256 i = 0; i < investors.length; i++) {
 
 **Preuve attendue.** `refundAll()` fonctionne sans l'attaquant, puis échoue dès qu'il a investi.
 
-**Correction prévue.** Pull payment : chaque investisseur retire lui-même ses fonds (`PullPayment` d'OpenZeppelin).
+**Correction prévue.** Pull payment : chaque investisseur retire lui-même ses fonds (`SecureRefund`).
 
 ---
 
@@ -203,7 +203,7 @@ for (uint256 i = 0; i < investors.length; i++) {
 - **RefundAll :** pas d'argument, pas d'ETH
 
 Avec Foundry : `forge build`, puis `anvil` dans un second terminal.
-Avec Remix : compiler en 0.8.20 ou plus, puis déployer sur Remix VM.
+Déployer ensuite avec `scripts/DeployVulnerable.s.sol`.
 
 ## Scénarios avancés
 
