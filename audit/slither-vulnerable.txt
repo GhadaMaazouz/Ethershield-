@@ -1,0 +1,101 @@
+'forge clean' running (wd: /home/fedi/ethershield-audit)
+'forge config --json' running
+'forge build --build-info --deny never --skip ./tests/** ./scripts/** --force' running (wd: /home/fedi/ethershield-audit)
+INFO:Detectors:
+Detector: arbitrary-send-eth
+TxOriginWallet.transferTo(address,uint256) (contracts/vulnerable/TxOriginWallet.sol#15-22) sends eth to arbitrary user
+	Dangerous calls:
+	- (ok,None) = to.call{value: amount}() (contracts/vulnerable/TxOriginWallet.sol#20)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#functions-that-send-ether-to-arbitrary-destinations
+INFO:Detectors:
+Detector: reentrancy-eth
+Reentrancy in RefundAll.refundAll() (contracts/vulnerable/RefundAll.sol#27-36):
+	External calls:
+	- (ok,None) = investor.call{value: amount}() (contracts/vulnerable/RefundAll.sol#33)
+	State variables written after the call(s):
+	- deposits[investor] = 0 (contracts/vulnerable/RefundAll.sol#32)
+	RefundAll.deposits (contracts/vulnerable/RefundAll.sol#9) can be used in cross function reentrancies:
+	- RefundAll.deposits (contracts/vulnerable/RefundAll.sol#9)
+	- RefundAll.invest() (contracts/vulnerable/RefundAll.sol#15-21)
+	- RefundAll.refundAll() (contracts/vulnerable/RefundAll.sol#27-36)
+Reentrancy in VulnerableVault.withdraw() (contracts/vulnerable/VulnerableVault.sol#12-20):
+	External calls:
+	- (success,None) = msg.sender.call{value: amount}() (contracts/vulnerable/VulnerableVault.sol#16)
+	State variables written after the call(s):
+	- balances[msg.sender] = 0 (contracts/vulnerable/VulnerableVault.sol#19)
+	VulnerableVault.balances (contracts/vulnerable/VulnerableVault.sol#5) can be used in cross function reentrancies:
+	- VulnerableVault.balances (contracts/vulnerable/VulnerableVault.sol#5)
+	- VulnerableVault.deposit() (contracts/vulnerable/VulnerableVault.sol#7-9)
+	- VulnerableVault.withdraw() (contracts/vulnerable/VulnerableVault.sol#12-20)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-1
+INFO:Detectors:
+Detector: tx-origin
+TxOriginWallet.transferTo(address,uint256) (contracts/vulnerable/TxOriginWallet.sol#15-22) uses tx.origin for authorization: require(bool,string)(tx.origin == owner,Non autorise) (contracts/vulnerable/TxOriginWallet.sol#19)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-usage-of-txorigin
+INFO:Detectors:
+Detector: missing-zero-check
+AdminToken.setOwner(address).newOwner (contracts/vulnerable/AdminToken.sol#23) lacks a zero-check on :
+		- owner = newOwner (contracts/vulnerable/AdminToken.sol#25)
+ReplayToken.withdrawWithSignature(address,uint256,uint8,bytes32,bytes32).to (contracts/vulnerable/ReplayToken.sol#20) lacks a zero-check on :
+		- (ok,None) = to.call{value: amount}() (contracts/vulnerable/ReplayToken.sol#37)
+TxOriginWallet.transferTo(address,uint256).to (contracts/vulnerable/TxOriginWallet.sol#15) lacks a zero-check on :
+		- (ok,None) = to.call{value: amount}() (contracts/vulnerable/TxOriginWallet.sol#20)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation
+INFO:Detectors:
+Detector: calls-loop
+RefundAll.refundAll() (contracts/vulnerable/RefundAll.sol#27-36) has external calls inside a loop: (ok,None) = investor.call{value: amount}() (contracts/vulnerable/RefundAll.sol#33)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation/#calls-inside-a-loop
+INFO:Detectors:
+Detector: reentrancy-events
+Reentrancy in ReplayToken.withdrawWithSignature(address,uint256,uint8,bytes32,bytes32) (contracts/vulnerable/ReplayToken.sol#19-40):
+	External calls:
+	- (ok,None) = to.call{value: amount}() (contracts/vulnerable/ReplayToken.sol#37)
+	Event emitted after the call(s):
+	- Withdrawn(to,amount) (contracts/vulnerable/ReplayToken.sol#39)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+INFO:Detectors:
+Detector: timestamp
+SimpleAuction.bid() (contracts/vulnerable/SimpleAuction.sol#26-36) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(block.timestamp < endTime,Enchere terminee) (contracts/vulnerable/SimpleAuction.sol#27)
+SimpleAuction.endAuction() (contracts/vulnerable/SimpleAuction.sol#46-53) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(block.timestamp >= endTime,Pas encore terminee) (contracts/vulnerable/SimpleAuction.sol#47)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Detectors:
+Detector: low-level-calls
+Low level call in RefundAll.refundAll() (contracts/vulnerable/RefundAll.sol#27-36):
+	- (ok,None) = investor.call{value: amount}() (contracts/vulnerable/RefundAll.sol#33)
+Low level call in ReplayToken.withdrawWithSignature(address,uint256,uint8,bytes32,bytes32) (contracts/vulnerable/ReplayToken.sol#19-40):
+	- (ok,None) = to.call{value: amount}() (contracts/vulnerable/ReplayToken.sol#37)
+Low level call in SimpleAuction.withdrawRefund() (contracts/vulnerable/SimpleAuction.sol#38-44):
+	- (ok,None) = msg.sender.call{value: amount}() (contracts/vulnerable/SimpleAuction.sol#42)
+Low level call in SimpleAuction.endAuction() (contracts/vulnerable/SimpleAuction.sol#46-53):
+	- (ok,None) = seller.call{value: highestBid}() (contracts/vulnerable/SimpleAuction.sol#51)
+Low level call in TxOriginWallet.transferTo(address,uint256) (contracts/vulnerable/TxOriginWallet.sol#15-22):
+	- (ok,None) = to.call{value: amount}() (contracts/vulnerable/TxOriginWallet.sol#20)
+Low level call in VulnerableVault.withdraw() (contracts/vulnerable/VulnerableVault.sol#12-20):
+	- (success,None) = msg.sender.call{value: amount}() (contracts/vulnerable/VulnerableVault.sol#16)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+INFO:Detectors:
+Detector: unindexed-event-address
+Event SimpleAuction.AuctionEnded(address,uint256) (contracts/vulnerable/SimpleAuction.sol#15) has address parameters but no indexed parameters
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unindexed-event-address-parameters
+INFO:Detectors:
+Detector: cache-array-length
+Loop condition i < investors.length (contracts/vulnerable/RefundAll.sol#29) should use cached array length instead of referencing `length` member of the storage array.
+ Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#cache-array-length
+INFO:Detectors:
+Detector: constable-states
+AdminToken.name (contracts/vulnerable/AdminToken.sol#7) should be constant 
+AdminToken.symbol (contracts/vulnerable/AdminToken.sol#8) should be constant 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-constant
+INFO:Detectors:
+Detector: immutable-states
+RefundAll.owner (contracts/vulnerable/RefundAll.sol#7) should be immutable 
+ReplayToken.owner (contracts/vulnerable/ReplayToken.sol#9) should be immutable 
+SimpleAuction.endTime (contracts/vulnerable/SimpleAuction.sol#10) should be immutable 
+SimpleAuction.seller (contracts/vulnerable/SimpleAuction.sol#7) should be immutable 
+TxOriginWallet.owner (contracts/vulnerable/TxOriginWallet.sol#7) should be immutable 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable
+INFO:Slither:. analyzed (38 contracts with 102 detectors), 26 result(s) found
