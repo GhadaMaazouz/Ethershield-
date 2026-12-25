@@ -51,4 +51,15 @@ contract DoSTest is Test {
         // Les fonds sont toujours bloqués dans le contrat
         assertEq(address(refund).balance, 2 ether);
     }
+
+    // Controle : sans l'attaquant, le remboursement fonctionne
+    function testRefundWorksWithoutAttacker() public {
+        vm.prank(owner);
+        RefundAll clean = new RefundAll();
+        vm.prank(alice);
+        clean.invest{value: 1 ether}();
+        vm.prank(owner);
+        clean.refundAll();
+        assertEq(alice.balance, 1 ether);
+    }
 }
