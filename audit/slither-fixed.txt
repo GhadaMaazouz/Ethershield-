@@ -1,33 +1,30 @@
-'forge clean' running (wd: /home/fedi/ethershield-audit)
-'forge config --json' running
-'forge build --build-info --deny never --skip ./tests/** ./scripts/** --force' running (wd: /home/fedi/ethershield-audit)
 INFO:Detectors:
 Detector: timestamp
-SecureAuction.commitBid(bytes32) (contracts/fixed/SecureAuction.sol#35-45) uses timestamp for comparisons
+SecureAuction.commitBid(bytes32) (contracts/fixed/SecureAuction.sol#32-44) uses timestamp for comparisons
 	Dangerous comparisons:
-	- require(bool,string)(block.timestamp < commitEnd,Phase commit terminee) (contracts/fixed/SecureAuction.sol#36)
-SecureAuction.revealBid(uint256,bytes32) (contracts/fixed/SecureAuction.sol#47-89) uses timestamp for comparisons
+	- require(bool,string)(block.timestamp < commitEnd,Phase commit terminee) (contracts/fixed/SecureAuction.sol#35-36)
+SecureAuction.revealBid(uint256,bytes32) (contracts/fixed/SecureAuction.sol#44-85) uses timestamp for comparisons
 	Dangerous comparisons:
-	- require(bool,string)(block.timestamp >= commitEnd && block.timestamp < revealEnd,Hors phase reveal) (contracts/fixed/SecureAuction.sol#48-52)
-SecureAuction.endAuction() (contracts/fixed/SecureAuction.sol#91-109) uses timestamp for comparisons
+	- require(bool,string)(block.timestamp >= commitEnd && block.timestamp < revealEnd,Hors phase reveal) (contracts/fixed/SecureAuction.sol#47-50)
+SecureAuction.endAuction() (contracts/fixed/SecureAuction.sol#85-105) uses timestamp for comparisons
 	Dangerous comparisons:
-	- require(bool,string)(block.timestamp >= revealEnd,Reveal non termine) (contracts/fixed/SecureAuction.sol#92)
-SecureReplayToken.withdrawWithSignature(address,uint256,uint256,bytes) (contracts/fixed/SecureReplayToken.sol#53-85) uses timestamp for comparisons
+	- require(bool,string)(block.timestamp >= revealEnd,Reveal non termine) (contracts/fixed/SecureAuction.sol#88-91)
+SecureReplayToken.withdrawWithSignature(address,uint256,uint256,bytes) (contracts/fixed/SecureReplayToken.sol#50-83) uses timestamp for comparisons
 	Dangerous comparisons:
-	- require(bool,string)(block.timestamp <= deadline,Signature expiree) (contracts/fixed/SecureReplayToken.sol#62)
+	- require(bool,string)(block.timestamp <= deadline,Signature expiree) (contracts/fixed/SecureReplayToken.sol#60-62)
 Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
 INFO:Detectors:
 Detector: low-level-calls
-Low level call in SecureAuction.claimRefund() (contracts/fixed/SecureAuction.sol#111-127):
-	- (success,None) = address(msg.sender).call{value: amount}() (contracts/fixed/SecureAuction.sol#125)
+Low level call in SecureAuction.claimRefund() (contracts/fixed/SecureAuction.sol#105-125):
+	- (success,None) = address(msg.sender).call{value: amount}() (contracts/fixed/SecureAuction.sol#120-122)
 Low level call in SecureRefund.claimRefund() (contracts/fixed/SecureRefund.sol#25-39):
 	- (success,None) = address(msg.sender).call{value: amount}() (contracts/fixed/SecureRefund.sol#36)
-Low level call in SecureReplayToken.withdrawWithSignature(address,uint256,uint256,bytes) (contracts/fixed/SecureReplayToken.sol#53-85):
-	- (success,None) = to.call{value: amount}() (contracts/fixed/SecureReplayToken.sol#83)
-Low level call in SecureTxOriginWallet.transferTo(address,uint256) (contracts/fixed/SecureTxOriginWallet.sol#18-28):
-	- (success,None) = to.call{value: amount}() (contracts/fixed/SecureTxOriginWallet.sol#26)
-Low level call in SecureVault.withdraw() (contracts/fixed/SecureVault.sol#16-27):
-	- (success,None) = msg.sender.call{value: amount}() (contracts/fixed/SecureVault.sol#25)
+Low level call in SecureReplayToken.withdrawWithSignature(address,uint256,uint256,bytes) (contracts/fixed/SecureReplayToken.sol#50-83):
+	- (success,None) = to.call{value: amount}() (contracts/fixed/SecureReplayToken.sol#79-81)
+Low level call in SecureTxOriginWallet.transferTo(address,uint256) (contracts/fixed/SecureTxOriginWallet.sol#16-27):
+	- (success,None) = to.call{value: amount}() (contracts/fixed/SecureTxOriginWallet.sol#24-26)
+Low level call in SecureVault.withdraw() (contracts/fixed/SecureVault.sol#13-26):
+	- (success,None) = msg.sender.call{value: amount}() (contracts/fixed/SecureVault.sol#24-25)
 Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
 INFO:Detectors:
 Detector: constable-states

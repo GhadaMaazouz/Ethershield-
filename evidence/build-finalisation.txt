@@ -1,0 +1,238 @@
+Compiling 68 files with Solc 0.8.24
+Solc 0.8.24 finished in 6.71s
+Compiler run successful!
+warning[arbitrary-send-eth]: ETH is sent to a user-controlled destination; restrict the destination or the caller
+   ╭▸ contracts/attackers/RefundAttacker.sol:15:9
+   │
+15 │         IRefundAll(target).invest{value: msg.value}();
+   │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/arbitrary-send-eth
+
+warning[missing-events-access-control]: `balanceOf` is changed without an event but is used for access control
+   ╭▸ contracts/fixed/SecureAdminToken.sol:39:9
+   │
+39 │         balanceOf[to] += amount;
+   │         ━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+
+warning[missing-events-access-control]: `balanceOf` is changed without an event but is used for access control
+   ╭▸ contracts/fixed/SecureAdminToken.sol:49:9
+   │
+49 │         balanceOf[msg.sender] -= amount;
+   │         ━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+
+warning[missing-events-access-control]: `commitments` is changed without an event but is used for access control
+   ╭▸ contracts/fixed/SecureAuction.sol:41:9
+   │
+41 │         commitments[msg.sender] = commitment;
+   │         ━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+
+warning[missing-events-access-control]: `deposits` is changed without an event but is used for access control
+   ╭▸ contracts/fixed/SecureAuction.sol:42:9
+   │
+42 │         deposits[msg.sender] = msg.value;
+   │         ━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+
+warning[missing-events-access-control]: `deposits` is changed without an event but is used for access control
+   ╭▸ contracts/fixed/SecureAuction.sol:77:17
+   │
+77 │                 deposits[highestBidder] = 0;
+   │                 ━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+   ╭▸ contracts/fixed/SecureAuction.sol:36:17
+   │
+36 │         require(block.timestamp < commitEnd, "Phase commit terminee");
+   │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+   ╭▸ contracts/fixed/SecureAuction.sol:49:13
+   │
+49 │             block.timestamp >= commitEnd &&
+   │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+   ╭▸ contracts/fixed/SecureAuction.sol:50:13
+   │
+50 │             block.timestamp < revealEnd,
+   │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+   ╭▸ contracts/fixed/SecureAuction.sol:92:17
+   │
+92 │         require(block.timestamp >= revealEnd, "Reveal non termine");
+   │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[arbitrary-send-eth]: ETH is sent to a user-controlled destination; restrict the destination or the caller
+   ╭▸ contracts/fixed/SecureReplayToken.sol:83:28
+   │
+83 │         (bool success, ) = to.call{value: amount}("");
+   │                            ━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/arbitrary-send-eth
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+   ╭▸ contracts/fixed/SecureReplayToken.sol:62:17
+   │
+62 │         require(block.timestamp <= deadline, "Signature expiree");
+   │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+   ╭▸ contracts/fixed/SecureReplayToken.sol:81:9
+   │
+81 │         emit Withdrawn(to, amount, nonce, deadline);
+   │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[missing-events-access-control]: `balanceOf` is changed without an event but is used for access control
+   ╭▸ contracts/vulnerable/AdminToken.sol:37:9
+   │
+37 │         balanceOf[msg.sender] -= amount;
+   │         ━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+
+warning[missing-zero-check]: address parameter is used in a state write or value transfer without a zero-address check
+   ╭▸ contracts/vulnerable/AdminToken.sol:23:23
+   │
+23 │     function setOwner(address newOwner) external {
+   │                       ━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/missing-zero-check
+
+warning[calls-loop]: external call inside a loop
+   ╭▸ contracts/vulnerable/RefundAll.sol:33:27
+   │
+33 │             (bool ok, ) = investor.call{value: amount}("");
+   │                           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+   ╭▸ contracts/vulnerable/RefundAll.sol:34:13
+   │
+34 │             require(ok, "Remboursement echoue"); // FAILLE
+   │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[arbitrary-send-eth]: ETH is sent to a user-controlled destination; restrict the destination or the caller
+   ╭▸ contracts/vulnerable/ReplayToken.sol:37:23
+   │
+37 │         (bool ok, ) = to.call{value: amount}("");
+   │                       ━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/arbitrary-send-eth
+
+warning[ecrecover]: `ecrecover` call does not reject malleable signatures
+   ╭▸ contracts/vulnerable/ReplayToken.sol:34:26
+   │
+34 │         address signer = ecrecover(digest, v, r, s);
+   │                          ━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/ecrecover
+
+warning[missing-zero-check]: address parameter is used in a state write or value transfer without a zero-address check
+   ╭▸ contracts/vulnerable/ReplayToken.sol:20:9
+   │
+20 │         address payable to,
+   │         ━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/missing-zero-check
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+   ╭▸ contracts/vulnerable/ReplayToken.sol:39:9
+   │
+39 │         emit Withdrawn(to, amount);
+   │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+   ╭▸ contracts/vulnerable/SimpleAuction.sol:27:17
+   │
+27 │         require(block.timestamp < endTime, "Enchere terminee");
+   │                 ━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[arbitrary-send-eth]: ETH is sent to a user-controlled destination; restrict the destination or the caller
+   ╭▸ contracts/vulnerable/SimpleAuction.sol:51:23
+   │
+51 │         (bool ok, ) = seller.call{value: highestBid}("");
+   │                       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/arbitrary-send-eth
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+   ╭▸ contracts/vulnerable/SimpleAuction.sol:47:17
+   │
+47 │         require(block.timestamp >= endTime, "Pas encore terminee");
+   │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[tx-origin]: `tx.origin` is used for authorization
+   ╭▸ contracts/vulnerable/TxOriginWallet.sol:19:17
+   │
+19 │         require(tx.origin == owner, "Non autorise");
+   │                 ━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/tx-origin
+
+warning[arbitrary-send-eth]: ETH is sent to a user-controlled destination; restrict the destination or the caller
+   ╭▸ contracts/vulnerable/TxOriginWallet.sol:20:23
+   │
+20 │         (bool ok, ) = to.call{value: amount}("");
+   │                       ━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/arbitrary-send-eth
+
+warning[missing-zero-check]: address parameter is used in a state write or value transfer without a zero-address check
+   ╭▸ contracts/vulnerable/TxOriginWallet.sol:15:25
+   │
+15 │     function transferTo(address payable to, uint256 amount) external {
+   │                         ━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/missing-zero-check
+
+warning[reentrancy-eth]: uncapped ETH transfer can be reentered before `balances` is updated
+   ╭▸ contracts/vulnerable/VulnerableVault.sol:16:28
+   │
+16 │         (bool success, ) = msg.sender.call{value: amount}("");
+   │                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/reentrancy-eth
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+    ╭▸ tests/SecureReplayToken.t.sol:145:35
+    │
+145 │         uint256 expiredDeadline = block.timestamp + 1 hours;
+    │                                   ━━━━━━━━━━━━━━━
+    ‡
+157 │         vm.warp(expiredDeadline + 1);
+    │         ──────────────────────────── `vm.warp` changes this environment here
+    │
+    ├ help: capture it with `vm.getBlockTimestamp()` instead
+    ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
