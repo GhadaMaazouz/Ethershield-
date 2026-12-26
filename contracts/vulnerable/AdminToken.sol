@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-/// @title AdminToken - CONTRAT VOLONTAIREMENT VULNERABLE (labo uniquement)
+/// @title AdminToken - CONTRAT VOLONTAIREMENT VULNERABLE 
 /// @notice Faille : Access Control manquant (SWC-105 / SWC-106)
 contract AdminToken {
     string public name = "AdminToken";
