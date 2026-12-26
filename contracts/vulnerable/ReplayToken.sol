@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-/// @title ReplayToken - CONTRAT VOLONTAIREMENT VULNERABLE (labo uniquement)
+/// @title ReplayToken - CONTRAT VOLONTAIREMENT VULNERABLE 
 /// @notice Faille : Signature Replay (SWC-121)
 /// @dev Le contrat detient de l'ETH. L'owner autorise un retrait en signant
 ///      hash(to, amount). La signature est valable indefiniment et rejouable.
