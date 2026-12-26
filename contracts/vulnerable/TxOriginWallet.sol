@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-/// @title TxOriginWallet - CONTRAT VOLONTAIREMENT VULNERABLE (labo uniquement)
+/// @title TxOriginWallet - CONTRAT VOLONTAIREMENT VULNERABLE 
 /// @notice Faille : authentification par tx.origin (SWC-115)
 contract TxOriginWallet {
     address public owner;
